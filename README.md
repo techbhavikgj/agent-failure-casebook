@@ -1,6 +1,6 @@
 # Failure Modes of LLM Agents on a Live Enterprise Portal: A Practitioner's Casebook
 
-This casebook documents failure modes I have seen while running LLM agents in production on a live enterprise web portal. The portal is Indian Oil Corporation's SDMS distributor management system, which an LPG distributorship uses for its day-to-day work. Every case below comes from real operation, not a benchmark. Business figures, customer data and operational identifiers are left out on purpose. The focus is on how the failures happened, how they were caught and which controls now prevent them.
+This casebook documents failure modes I have seen while running LLM agents in production on a live enterprise web portal. The portal is a live enterprise distributor management portal, which a distributor uses for its day-to-day work. Every case below comes from real operation, not a benchmark. Business figures, customer data and operational identifiers are left out on purpose. The focus is on how the failures happened, how they were caught and which controls now prevent them.
 
 ## System overview
 
@@ -12,7 +12,7 @@ flowchart LR
     S[(Versioned skills)] -->|loaded each run| O
     O --> E[Executor subagents<br/>shell + file tools]
     O --> B[Browser / computer-use subagent]
-    B --> P[SDMS web portal]
+    B --> P[Enterprise web portal]
     V[(Credential vault)] -.->|fills fields, never enters model context| B
     E --> R[Reports / PDFs]
     O --> G{Irreversible action?}
@@ -24,7 +24,7 @@ flowchart LR
 ### Workloads
 
 - **Batch cash-memo invoicing.** Invoices are generated in batches, partitioned by service area.
-- **Three-way stock reconciliation.** The agent reconciles the portal's stock ledger, the delivery register and plant delivery challans (AC4/SAP documents), then produces a daily PDF summary.
+- **Three-way stock reconciliation.** The agent reconciles the portal's stock ledger, the delivery register and plant delivery challans, then produces a daily PDF summary.
 - **Physical inventory cycle counts.** The agent enters physical counts equal to book stock and checks that variance is zero. **A human presses Submit.**
 
 ## Incidents
